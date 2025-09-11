@@ -18,7 +18,7 @@ export interface InputProps extends React.ComponentProps<'input'> {
 
 const inputVariants = cva(
   [
-    'text-neutral-900 flex w-full min-w-0 px-3 border border-neutral-200',
+    'text-neutral-900 flex w-full min-w-0 px-3 border border-neutral-200 bg-white',
     'placeholder:text-neutral-300 py-3 text-base md:text-base',
     'transition duration-150 ease-in-out hover:text-primary-700 hover:border-primary-700 hover:bg-white',
     'disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-600',
@@ -29,8 +29,8 @@ const inputVariants = cva(
   {
     variants: {
       isButton: {
-        true: 'rounded-l-lg',
-        false: 'rounded-sm',
+        true: 'rounded-none',
+        false: 'rounded-none',
       },
       startIcon: {
         true: 'pl-10',

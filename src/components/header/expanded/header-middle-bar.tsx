@@ -13,7 +13,7 @@ export function HeaderMiddleBar(props: SearchInputProps) {
 
   return (
     <div
-      className={`relative flex self-stretch w-full pt-6 items-center justify-between has-[.search]:[&_.hide-on-focus]:opacity-0 has-[.search]:[&_.hide-on-focus]:w-0`}
+      className={`relative flex self-stretch w-full pt-4 items-center justify-between has-[.search]:[&_.hide-on-focus]:opacity-0 has-[.search]:[&_.hide-on-focus]:w-0`}
     >
       <div className="w-[223px] transition-all duration-100 hide-on-focus">
         <HeaderLogo

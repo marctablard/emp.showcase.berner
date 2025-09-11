@@ -13,12 +13,12 @@ export function HeaderExpanded(props: SearchInputProps) {
 
       {isLargeScreen ? (
         /* Desktop */
-        <div className="px-6 pb-2 group">
+        <div className="px-6 pb-3 group">
           <HeaderMiddleBar {...props} />
         </div>
       ) : (
         /* Tablet */
-        <div className="pt-6">
+        <div className="pt-4">
           <HeaderCompact {...props} />
         </div>
       )}
