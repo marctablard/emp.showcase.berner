@@ -9,26 +9,20 @@ import { UINotification } from '@/components/ui/molecules/ui-notification';
 import { Spinner } from '@/components/ui/spinner';
 import { MiniCartTooltipContent, Tooltip, TooltipTrigger } from '@/components/ui/tooltip';
 import { useCart } from '@/hooks/cart/useCart';
-import { useCartTotal } from '@/hooks/cart/useCartTotal';
 import { useNotifications } from '@/hooks/notifications/useNotifications';
-import { useBreakpoint } from '@/hooks/useBreakpoint';
-import { formatCurrency } from '@/lib/utils';
 import { StorefrontNotification } from '@/platform/services/model/notification/notification';
 
 interface HeaderCartButtonProps {
   initialCart?: Cart | null;
-  showSum?: boolean;
 }
 
-export function HeaderCartButton({ initialCart, showSum = true }: HeaderCartButtonProps) {
+export function HeaderCartButton({ initialCart }: HeaderCartButtonProps) {
   const t = useTranslations('layout.header');
   const router = useRouter();
-  const { cartTotal, currency } = useCartTotal();
   // Pass initialCart directly to useCart to skip loading
   const { cart, loading } = useCart(initialCart);
   const [scrollHeight, setScrollHeight] = useState(false);
   const scrollContainer = useRef<HTMLDivElement>(null);
-  const isMediumScreen = useBreakpoint('md');
   const [notifications, setNotifications] = useState<StorefrontNotification[]>([]);
 
   const { registerNotificationListener, unregisterNotificationListener } = useNotifications();

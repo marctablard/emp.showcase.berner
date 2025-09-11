@@ -1,5 +1,4 @@
 import { useTranslations } from 'next-intl';
-import { HeaderCartButton } from '@/components/header/common/cart/header-cart-button';
 import { HeaderActions } from '@/components/header/common/header-actions';
 import { HeaderLogo } from '@/components/header/common/header-logo';
 import { HeaderMenu } from '@/components/header/common/header-menu';

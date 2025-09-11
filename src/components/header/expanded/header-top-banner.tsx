@@ -1,15 +1,8 @@
 import { useTranslations } from 'next-intl';
-import TopBannerAnnouncement from '@/components/cms/top-banner-announcement';
-import { LanguageSwitcher } from '@/components/header/common/header-language-switcher';
-import { Separator } from '@/components/ui/separator';
-import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { Link } from '@/i18n/navigation';
-import { CurrencySwitcher } from '../common/header-currency-switcher';
-import { SiteSwitcher } from '../common/header-site-switcher';
 
 export function HeaderTopBanner() {
   const t = useTranslations('layout.header');
-  const isExtraLargeScreen = useBreakpoint('xl');
   return (
     <div className="bg-primary text-white flex items-center -mx-2 lg:-mx-4 -mt-1 h-[34px] px-8 lg:px-10">
       <div className="flex justify-between items-center self-stretch w-full">

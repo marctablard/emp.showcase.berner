@@ -1,4 +1,3 @@
-import { HeaderBottomBar } from '@/components/header/expanded/header-bottom-bar';
 import { HeaderMiddleBar } from '@/components/header/expanded/header-middle-bar';
 import { HeaderTopBanner } from '@/components/header/expanded/header-top-banner';
 import { HeaderCompact } from '@/components/header/header-compact';

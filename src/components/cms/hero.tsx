@@ -1,12 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ArrowRightCircle } from 'lucide-react';
-import { useBreakpoint } from '@/hooks/useBreakpoint';
-import { cn } from '@/lib/utils';
-import Button, { ButtonData } from './button';
-import Video, { VideoData } from './video';
+import { ButtonData } from './button';
+import { VideoData } from './video';
 
 export interface TextEditorData {
   content: [
@@ -33,7 +30,7 @@ interface HeroProps {
   video?: VideoData[];
 }
 
-export function Hero({ headline, text, main_button, image, video }: HeroProps) {
+export function Hero({ headline, main_button, image }: HeroProps) {
   // Split headline by line breaks to handle formatting
   const headlineParts = headline.split('\n').filter((part) => part.trim() !== '');
 

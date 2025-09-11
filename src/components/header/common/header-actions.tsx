@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Gauge, ScrollText, Search, User, UserCheck } from 'lucide-react';
+import { ScrollText, Search, User, UserCheck } from 'lucide-react';
 import { HeaderIconButton } from '@/components/header/common/header-icon-button';
 import { HeaderIconLink } from '@/components/header/common/header-icon-link';
 import useAuthDialog from '@/hooks/authentication/useAuthDialog';
