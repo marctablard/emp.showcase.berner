@@ -5,7 +5,6 @@ import { HeaderLogo } from '@/components/header/common/header-logo';
 import { HeaderMenu } from '@/components/header/common/header-menu';
 import { HeaderSearch } from '@/components/header/common/search/header-search';
 import { SearchInputProps } from '@/hooks/search/useSearchInput';
-import { useBreakpoint } from '@/hooks/useBreakpoint';
 
 export interface HeaderCompactProps extends SearchInputProps {
   isCollapsedHeader?: boolean;
@@ -14,7 +13,6 @@ export interface HeaderCompactProps extends SearchInputProps {
 export function HeaderCompact(props: HeaderCompactProps) {
   const { showSearch, activateSearch, isCollapsedHeader } = props;
   const t = useTranslations('layout.header');
-  const isLargeScreen = useBreakpoint('lg');
 
   return (
     <>
@@ -22,15 +20,10 @@ export function HeaderCompact(props: HeaderCompactProps) {
         <HeaderSearch small={false} show={showSearch} searchInput={props} isCollapsedHeader={isCollapsedHeader} />
 
         <div className={`flex items-center ${showSearch ? 'w-0 opacity-0 hidden' : ''}`}>
-          {isLargeScreen ? (
-            <HeaderLogo small width={25} height={22} className="min-w-[25px] min-h-[22px]" title={t('home')} />
-          ) : (
-            <HeaderLogo small width={18} height={16} className="min-w-[18px] min-h-[16px]" title={t('home')} />
-          )}
+          <HeaderLogo width={148} height={24} className="min-w-[148px] min-h-[24px]" title={t('home')} />
         </div>
         <div className={`flex gap-8 items-end ${showSearch ? 'w-0 opacity-0 hidden' : ''}`}>
           <HeaderActions onToggleSearch={activateSearch} />
-          <HeaderCartButton />
           <HeaderMenu />
         </div>
       </div>

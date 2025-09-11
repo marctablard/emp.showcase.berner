@@ -16,7 +16,6 @@ export function HeaderExpanded(props: SearchInputProps) {
         /* Desktop */
         <div className="px-6 pb-2 group">
           <HeaderMiddleBar {...props} />
-          <HeaderBottomBar />
         </div>
       ) : (
         /* Tablet */

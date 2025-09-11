@@ -6,6 +6,7 @@
     "register": "Register",
     "account": "Account",
     "search": "Enter keyword, item, model or part number",
+    "cart": "Cart",
     "shortSearch": "Search",
     "searchButton": "Open Search",
     "suggestedProducts": "Suggested Products",
@@ -31,7 +32,11 @@
     "noResults": "We're sorry – there are no product matches for your search.",
     "doubleCheck": "Double-check your search for any typos or spelling mistakes, or try using a different search term.",
     "commonSearch": "Here are common search queries from other customers:",
-    "clearHistory": "delete search history"
+    "clearHistory": "delete search history",
+    "shop": "Shop",
+    "company": "Company",
+    "corporateResponsibility": "Corporate Responsibility",
+    "career": "Career"
   },
   "footer": {
     "newsletterTitle": "Join Our Newsletter for Exclusive Updates and More!",

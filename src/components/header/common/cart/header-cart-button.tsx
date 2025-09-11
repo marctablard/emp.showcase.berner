@@ -80,15 +80,8 @@ export function HeaderCartButton({ initialCart, showSum = true }: HeaderCartButt
 
   return (
     <Tooltip onOpenChange={openChange}>
-      <TooltipTrigger
-        aria-label={t('viewCart')}
-        className="relative pl-[11px] md:pl-4 pr-1 pb-2 pt-1 md:py-1 self-center bg-primary-500 text-white border border-transparent hover:bg-primary-700 rounded-sm cursor-pointer uppercase inline-flex items-center justify-center gap-3 whitespace-nowrap px-4 py-3 text-base/6 tracking-widest font-bold transition-all disabled:pointer-events-none disabled:bg-neutral-100 disabled:text-neutral-600 [&_svg]:pointer-events-none shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white"
-        onClick={() => router.push('/cart')}
-      >
-        {showSum && isMediumScreen && (
-          <span className="text-white text-xl">{formatCurrency(cartTotal || 0.0, currency)}</span>
-        )}
-        <div className="flex items-center w-[43px] h-[35px] relative">
+      <TooltipTrigger aria-label={t('viewCart')} onClick={() => router.push('/cart')}>
+        <div className="relative flex flex-col text-white items-center min-w-12 rounded-sm p-0.5 hover:bg-primary hover:text-white transition-colors focus-visible:outline-2 focus:outline-primary cursor-pointer">
           <Badge
             variant="white"
             className="h-5 min-w-5 rounded-full px-1 tabular-nums tracking-normal absolute top-0 right-0"
@@ -100,6 +93,7 @@ export function HeaderCartButton({ initialCart, showSum = true }: HeaderCartButt
             )}
           </Badge>
           <ShoppingCart width="32" height="32" />
+          <p className="text-sm font-bold -mt-1">{t('cart')}</p>
         </div>
 
         {/* Notification icon that appears only when hasNotifications is true */}
