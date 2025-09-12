@@ -469,20 +469,7 @@
   }
 
   @media (min-width: 992px) {
-    .stage-container-container.homepageStage {
-      height: 500px;
-    }
-  }
-
-  .stage-container-container.homepage-display-desktop,
-  .stage-container-container.text-image-display-desktop {
-    height: 520px;
-    display: none;
-  }
-
-  @media (min-width: 992px) {
-    .stage-container-container.homepage-display-desktop,
-    .stage-container-container.text-image-display-desktop {
+    .stage-container-container {
       display: block;
       background-repeat: no-repeat;
       background-size: cover;
@@ -567,95 +554,9 @@
     right: -48px;
   }
 
-  @media (min-width: 1200px) {
-    .stage-container-container-content .stage-component-geometric-left-blue-black {
-      position: absolute;
-      left: 0;
-      z-index: 2;
-      width: fit-content;
-      bottom: -120px;
-    }
-  }
-
-  .stage-container-container-left-bc-geometric {
-    width: 515px;
-  }
-
-  @media (min-width: 992px) {
-    .homepageStage .stage-container-container-left-bc-geometric {
-      width: 500px;
-    }
-  }
-
-  @media (min-width: 992px) {
-    .stage-container-container-left-bc-geometric {
-      height: 101%;
-    }
-  }
-
-  @media (min-width: 992px) {
-    .stage-container-container-left-bc-geometric {
-      position: absolute;
-      width: 700px;
-      height: 100%;
-      left: 0;
-      top: 0;
-      z-index: 0;
-    }
-  }
-
-  .stage-container-container-content {
-    padding: 32px 20px;
-    position: relative;
-  }
-
-  @media (min-width: 480px) {
-    .stage-container-container-content {
-      padding: 60px 20px;
-    }
-  }
-
-  @media (min-width: 1200px) {
-    .stage-container-container-content {
-      background-color: transparent;
-      position: relative;
-      z-index: 1;
-      top: 0;
-      left: 0;
-      width: 33%;
-      height: 100%;
-      padding-left: 108px;
-      display: flex;
-      align-items: center;
-    }
-  }
-
-  .stage-container-container-content .stage-container-headline {
-    position: relative;
-    font-family: var(--theme-font-headlines);
-    color: #fff;
-    text-transform: uppercase;
-    letter-spacing: 0;
-    font-size: 38px;
-    line-height: 38px;
-    width: 100%;
-    word-wrap: break-word;
-  }
-
-  @media (min-width: 992px) {
-    .stage-container-container-content .stage-container-headline {
-      font-size: 52px;
-      line-height: 40px;
-    }
-  }
-
-  @media (min-width: 1200px) {
-    .stage-container-container-content .stage-container-headline {
-      padding-bottom: 24px;
-      padding-top: 15px;
-      font-size: 65px;
-      line-height: 70px;
-    }
+  body {
+    background-image: url(/images/loud-background-image-desktop.png);
+    background-size: cover;
   }
 }
 

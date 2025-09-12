@@ -17,12 +17,11 @@ export function HeaderMobile(props: SearchInputProps) {
     <>
       {/* Top */}
       <div className="fixed top-0 left-0 right-0 z-50 w-full">
-        <header className="bg-white/95 backdrop-blur-sm shadow-xl px-4 py-2 h-17">
+        <header className="bg-black backdrop-blur-sm shadow-xl px-4 py-2 h-17">
           <div className="flex h-full justify-between items-center">
-            <HeaderLogo small width={18} height={16} className="min-w-[18px] min-h-[16px]" title={t('home')} />
+            <HeaderLogo width={148} height={24} className="min-w-[148px] min-h-[24px]" title={t('home')} />
             <div className="flex gap-2">
               <HeaderActions onToggleSearch={activateSearch} />
-              <HeaderCartButton />
             </div>
           </div>
         </header>
