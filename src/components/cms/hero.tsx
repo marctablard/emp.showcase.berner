@@ -2,6 +2,8 @@
 
 import Image from 'next/image';
 import { ArrowRightCircle } from 'lucide-react';
+import NoResults from '../header/common/search/no-results';
+import { H1 } from '../ui/h';
 import { ButtonData } from './button';
 import { VideoData } from './video';
 
@@ -36,7 +38,7 @@ export function Hero({ headline, main_button, image }: HeroProps) {
 
   return (
     <>
-      <div className="relative mb-70 md:mb-0 mt-[-44] md:mt-0 h-[300px] max-h-[400px] md:h-[500px] md:max-h-[600px]">
+      <div className="relative mb-70 md:mb-20 mt-[-44] md:mt-0 h-[300px] max-h-[400px] md:h-[500px] md:max-h-[600px]">
         <Image
           className="absolute top-0 left-0 z-1 hidden md:block h-full w-[420px]"
           src="/images/stage-component-left-bc-geometric-black.png"
@@ -69,7 +71,7 @@ export function Hero({ headline, main_button, image }: HeroProps) {
         />
         <div className="relative px-4 py-10 md:py-60 bottom-[-300] md:bottom-0 bg-black md:bg-transparent">
           <div className="relative z-1 top-0 left-0  w-[90%] h-full pt-[45px] pl-0 pb-0 pr-[75px] bg-transparent">
-            <h1 className="font-headlines text-lg text-white font-archivo-narrow">
+            <H1 className="text-4xl md:text-5xl text-white mb-4">
               {headlineParts.map((part, index) => {
                 // Check if this part contains an accent word (wrapped in special characters)
                 const accentMatch = part.match(/\*([^*]+)\*/);
@@ -80,7 +82,8 @@ export function Hero({ headline, main_button, image }: HeroProps) {
                     <span key={index}>
                       {index > 0 && <br />}
                       {parts[0]}
-                      <span className="accent-orange">{accentText}</span>
+                      <span className="text-orange-500">{accentText}</span>
+                      <br />
                       {parts[1]}
                     </span>
                   );
@@ -92,7 +95,7 @@ export function Hero({ headline, main_button, image }: HeroProps) {
                   </span>
                 );
               })}
-            </h1>
+            </H1>
             {main_button && (
               <a href={main_button[0].link} title={main_button[0].title} className="white-btn-black-background">
                 <div className="container-arrow-right">
