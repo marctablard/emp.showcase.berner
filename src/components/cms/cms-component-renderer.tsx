@@ -6,11 +6,13 @@ import { CMSComponent } from '@/platform/services/model/cms';
 // Dynamically import components
 const Hero = dynamic(() => import('./hero'));
 const QuickEntry = dynamic(() => import('./quick-entry'));
+const Recommendations = dynamic(() => import('./recommendations'));
 
 // Map of component types to their React components
 const componentMap: Record<string, React.ComponentType<any>> = {
   hero: Hero,
   'quick-entry': QuickEntry,
+  recommendations: Recommendations,
 };
 
 interface CMSComponentRendererProps {

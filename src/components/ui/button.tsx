@@ -9,17 +9,17 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-primary-500 text-white border border-transparent hover:bg-primary-700 rounded-sm',
+        primary: 'bg-primary-500 text-white border border-transparent hover:bg-primary-700',
         secondary:
-          'border border-primary bg-transparent text-primary disabled:border-neutral-600 hover:border-primary-700 hover:bg-primary-50 hover:text-primary-700 rounded-sm ',
+          'border border-primary bg-transparent text-primary disabled:border-neutral-600 hover:border-primary-700 hover:bg-primary-50 hover:text-primary-700 ',
         neutral:
-          'border border-neutral-900 px-2 py-1 disabled:border-neutral-600 hover:bg-accent hover:text-accent-foreground hover:bg-neutral-900 hover:text-white rounded-sm ',
-        red: 'bg-danger-100 text-danger-500 border border-transparent hover:bg-danger-200 rounded-sm normal-case',
-        link: 'text-primary disabled:bg-transparent hover:text-primary-700 rounded-sm ',
-        link_foreground: 'text-primary-foreground disabled:bg-transparent hover:text-primary-foreground/80 rounded-sm ',
-        input: 'bg-primary-500 text-white border border-transparent hover:bg-primary-700 rounded-r-lg',
+          'border border-neutral-900 px-2 py-1 disabled:border-neutral-600 hover:bg-accent hover:text-accent-foreground hover:bg-neutral-900 hover:text-white',
+        red: 'bg-danger-100 text-danger-500 border border-transparent hover:bg-danger-200 normal-case',
+        link: 'text-primary disabled:bg-transparent hover:text-primary-700',
+        link_foreground: 'text-primary-foreground disabled:bg-transparent hover:text-primary-foreground/80',
+        input: 'bg-primary-500 text-white border border-transparent hover:bg-primary-700',
         warning:
-          'border border-warning-500 bg-transparent text-warning-500 disabled:border-neutral-600 hover:border-warning-700 hover:bg-warning-100 hover:text-warning-700 rounded-sm ',
+          'border border-warning-500 bg-transparent text-warning-500 disabled:border-neutral-600 hover:border-warning-700 hover:bg-warning-100 hover:text-warning-700',
       },
       size: {
         small: 'px-2 py-1',
@@ -57,7 +57,7 @@ function BackToTopButton({
   return (
     <button
       className={cn(
-        'cursor-pointer text-white [&>svg]:size-8 p-2 rounded-full bg-linear-to-t from-primary-700 to-primary-500 hover:to-primary-700 transition-all disabled:bg-none disabled:bg-neutral-400 disabled:pointer-events-none shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white',
+        'cursor-pointer text-white [&>svg]:size-8 p-2 bg-linear-to-t from-primary-700 to-primary-500 hover:to-primary-700 transition-all disabled:bg-none disabled:bg-neutral-400 disabled:pointer-events-none shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white',
         className,
       )}
       {...props}

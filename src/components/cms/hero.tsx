@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import { ArrowRightCircle } from 'lucide-react';
-import NoResults from '../header/common/search/no-results';
 import { H1 } from '../ui/h';
 import { ButtonData } from './button';
 import { VideoData } from './video';
@@ -69,7 +68,7 @@ export function Hero({ headline, main_button, image }: HeroProps) {
           width={240}
           height={240}
         />
-        <div className="relative px-4 py-10 md:py-60 bottom-[-300] md:bottom-0 bg-black md:bg-transparent">
+        <div className="relative px-20 py-10 md:px-20 md:py-60 bottom-[-300] md:bottom-0 bg-black md:bg-transparent">
           <div className="relative z-1 top-0 left-0  w-[90%] h-full pt-[45px] pl-0 pb-0 pr-[75px] bg-transparent">
             <H1 className="text-4xl md:text-5xl text-white mb-4">
               {headlineParts.map((part, index) => {

@@ -1,6 +1,5 @@
 import { useTranslations } from 'next-intl';
 import { Gauge, LayoutGrid, Menu, Pin, Search } from 'lucide-react';
-import { HeaderCartButton } from '@/components/header/common/cart/header-cart-button';
 import { HeaderActions } from '@/components/header/common/header-actions';
 import { HeaderIconButton } from '@/components/header/common/header-icon-button';
 import { HeaderIconLink } from '@/components/header/common/header-icon-link';
