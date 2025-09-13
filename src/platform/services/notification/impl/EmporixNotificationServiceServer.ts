@@ -1,5 +1,6 @@
 import { inject } from 'inversify';
 import webpush from 'web-push';
+import { baseUrl } from '@/lib/utils';
 import { injectable } from '@/platform/core/di/injectable';
 import { EmporixPaginatedResponse } from '@/platform/integrations/emporix/model';
 import { EmporixCustomEntity } from '@/platform/integrations/emporix/model/schema';
@@ -145,9 +146,13 @@ export class EmporixNotificationServiceServer implements INotificationService {
   /**
    * Get a notification by ID
    */
-  async getNotification(notificationId: string): Promise<StorefrontNotification> {
+  async getNotification(notificationId: string): Promise<StorefrontNotification | null> {
     try {
       const response = await this.schemaApi.getCustomEntity(this.NOTIFICATION_TYPE, notificationId);
+      if (!response) {
+        console.warn(`Notification ${notificationId} not found`);
+        return null;
+      }
       return this.mapNotificationToService(response);
     } catch (error) {
       console.error(`Failed to get notification ${notificationId}:`, error);
@@ -180,6 +185,7 @@ export class EmporixNotificationServiceServer implements INotificationService {
         criteria: {
           'mixins.PUSH_SUBSCRIPTION_DATA.p256dh_key': subscription.keys.p256dh,
           'mixins.PUSH_SUBSCRIPTION_DATA.endpoint': subscription.endpoint,
+          'mixins.PUSH_SUBSCRIPTION_DATA.origin': baseUrl,
         },
       });
       let subscriptionId: string | undefined;
@@ -208,6 +214,7 @@ export class EmporixNotificationServiceServer implements INotificationService {
       }
       if (!subscriptionId) {
         const storefrontSubscription: Omit<StorefrontNotificationSubscription, 'id'> = {
+          origin: baseUrl,
           keys: subscription.keys,
           endpoint: subscription.endpoint,
           recipient: {
@@ -251,12 +258,18 @@ export class EmporixNotificationServiceServer implements INotificationService {
       switch (notification.recipient_type) {
         case 'SESSION':
           subscriptions = await this.schemaApi.getCustomEntities(this.SUBSCRIPTION_TYPE, {
-            criteria: { 'mixins.PUSH_SUBSCRIPTION_DATA.recipient_session_id': notification.recipient_id },
+            criteria: {
+              'mixins.PUSH_SUBSCRIPTION_DATA.recipient_session_id': notification.recipient_id,
+              'mixins.PUSH_SUBSCRIPTION_DATA.origin': baseUrl,
+            },
           });
           break;
         case 'CUSTOMER':
           subscriptions = await this.schemaApi.getCustomEntities(this.SUBSCRIPTION_TYPE, {
-            criteria: { 'mixins.PUSH_SUBSCRIPTION_DATA.recipient_customer_id': notification.recipient_id },
+            criteria: {
+              'mixins.PUSH_SUBSCRIPTION_DATA.recipient_customer_id': notification.recipient_id,
+              'mixins.PUSH_SUBSCRIPTION_DATA.origin': baseUrl,
+            },
           });
           break;
         case 'CART_OWNER':
@@ -266,11 +279,17 @@ export class EmporixNotificationServiceServer implements INotificationService {
           }
           if (cart.customerId) {
             subscriptions = await this.schemaApi.getCustomEntities(this.SUBSCRIPTION_TYPE, {
-              criteria: { 'mixins.PUSH_SUBSCRIPTION_DATA.recipient_customer_id': cart.customerId },
+              criteria: {
+                'mixins.PUSH_SUBSCRIPTION_DATA.recipient_customer_id': cart.customerId,
+                'mixins.PUSH_SUBSCRIPTION_DATA.origin': baseUrl,
+              },
             });
           } else {
             subscriptions = await this.schemaApi.getCustomEntities(this.SUBSCRIPTION_TYPE, {
-              criteria: { 'mixins.PUSH_SUBSCRIPTION_DATA.recipient_session_id': cart.sessionId },
+              criteria: {
+                'mixins.PUSH_SUBSCRIPTION_DATA.recipient_session_id': cart.sessionId,
+                'mixins.PUSH_SUBSCRIPTION_DATA.origin': baseUrl,
+              },
             });
           }
           break;
@@ -291,12 +310,11 @@ export class EmporixNotificationServiceServer implements INotificationService {
 
   async sendPushNotification(notificationId: string): Promise<void> {
     try {
-      const sourceNotification = await this.schemaApi.getCustomEntity(this.NOTIFICATION_TYPE, notificationId);
-      if (!sourceNotification) {
-        throw new Error(`Notification ${notificationId} not found`);
+      const notification = await this.getNotification(notificationId);
+      if (!notification) {
+        console.warn(`Notification ${notificationId} not found`);
+        return;
       }
-      // NOTE: In Production one might want to add a check for the source (adding the Host to the Custom Entity)
-      const notification = this.mapNotificationToService(sourceNotification);
       const subscriptions = await this.getSubscriptionsForNotification(notification);
 
       await Promise.all(
@@ -323,22 +341,25 @@ export class EmporixNotificationServiceServer implements INotificationService {
           ) {
             throw new Error('VAPID configuration is missing');
           }
-
-          // Send the notification with the augmented payload
-          await webpush.sendNotification(
-            {
-              endpoint: subscription.endpoint,
-              keys: subscription.keys,
-            },
-            JSON.stringify(payload),
-            {
-              vapidDetails: {
-                subject: process.env.VAPID_CONTACT,
-                publicKey: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY,
-                privateKey: process.env.VAPID_PRIVATE_KEY,
+          try {
+            // Send the notification with the augmented payload
+            await webpush.sendNotification(
+              {
+                endpoint: subscription.endpoint,
+                keys: subscription.keys,
               },
-            },
-          );
+              JSON.stringify(payload),
+              {
+                vapidDetails: {
+                  subject: process.env.VAPID_CONTACT,
+                  publicKey: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY,
+                  privateKey: process.env.VAPID_PRIVATE_KEY,
+                },
+              },
+            );
+          } catch (_error) {
+            // Fail silently
+          }
         }),
       );
     } catch (error) {
@@ -411,6 +432,7 @@ export class EmporixNotificationServiceServer implements INotificationService {
     }
     return {
       id: response.id,
+      origin: subscription.origin,
       keys: {
         p256dh: subscription.p256dh_key,
         auth: subscription.auth_key,
@@ -428,6 +450,7 @@ export class EmporixNotificationServiceServer implements INotificationService {
       type: this.SUBSCRIPTION_TYPE,
       mixins: {
         PUSH_SUBSCRIPTION_DATA: {
+          origin: baseUrl,
           auth_key: subscription.keys.auth,
           p256dh_key: subscription.keys.p256dh,
           endpoint: subscription.endpoint,
