@@ -87,7 +87,7 @@ const MediaText = ({ blok }: MediaTextProps) => {
         </div>
         <div
           className={cn(
-            'col-start-1 row-start-1 content-end',
+            'col-start-1 row-start-1 content-end p-6',
             blok.image_position === ImagePosition.Left && 'md:col-start-2 ms-4 md:ms-0 me-4 lg:me-8',
             blok.image_position === ImagePosition.Right && 'md:col-start-1 me-4 md:me-0 ms-4 lg:ms-8',
           )}
@@ -105,7 +105,7 @@ const MediaText = ({ blok }: MediaTextProps) => {
         </div>
         <div
           className={cn(
-            'col-start-1',
+            'col-start-1 mb-4',
             blok.image_position === ImagePosition.Left && 'md:col-start-2 ms-4 md:ms-0 me-4 lg:me-8',
             blok.image_position === ImagePosition.Right && 'md:col-start-1 me-4 md:me-0 ms-4 lg:ms-8',
           )}
