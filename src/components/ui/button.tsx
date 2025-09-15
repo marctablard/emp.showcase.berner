@@ -9,15 +9,15 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-primary-500 text-white border border-transparent hover:bg-primary-700',
+        primary: 'bg-primary-700 text-white border border-transparent hover:bg-primary-500 hover:text-black',
         secondary:
-          'border border-primary bg-transparent text-primary disabled:border-neutral-600 hover:border-primary-700 hover:bg-primary-50 hover:text-primary-700 ',
+          'border border-primary-700 bg-transparent text-primary-700 disabled:border-neutral-600 hover:border-primary-500 hover:bg-primary-50 hover:text-primary-700 ',
         neutral:
           'border border-neutral-900 px-2 py-1 disabled:border-neutral-600 hover:bg-accent hover:text-accent-foreground hover:bg-neutral-900 hover:text-white',
         red: 'bg-danger-100 text-danger-500 border border-transparent hover:bg-danger-200 normal-case',
         link: 'text-primary disabled:bg-transparent hover:text-primary-700',
         link_foreground: 'text-primary-foreground disabled:bg-transparent hover:text-primary-foreground/80',
-        input: 'bg-primary-500 text-white border border-transparent hover:bg-primary-700',
+        input: 'bg-primary-700 text-white border border-transparent hover:bg-primary-500 hover:text-black',
         warning:
           'border border-warning-500 bg-transparent text-warning-500 disabled:border-neutral-600 hover:border-warning-700 hover:bg-warning-100 hover:text-warning-700',
       },

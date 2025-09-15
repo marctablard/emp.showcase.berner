@@ -170,7 +170,7 @@ export class EmporixProductMapper implements ProductMapper<EmporixProduct> {
             source.productType === 'VARIANT' ? source.mixins?.productVariantAttributes[key] === value.key : false,
         };
       });
-      const name = source.template?.attributes.find((attr) => attr.key === key)?.name;
+      const name = source.template?.attributes?.find((attr) => attr.key === key)?.name || key;
       return {
         key: key,
         name: name,

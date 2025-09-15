@@ -24,9 +24,9 @@ const formatAttributeKey = (key: string) => {
 // Helper function to mark text without creating a p element
 const markText = (text: string, keyword?: string): React.ReactNode => {
   if (!keyword || !text) return text;
-
+  console.log(text);
   // Check if the text contains HTML tags like <mark>
-  if (text.includes('<mark>')) {
+  if (text?.toString().includes('<mark>')) {
     // Extract content between <mark> tags and make it bold
     const parts = text.split(/<\/?mark>/g);
     return parts.map((part, index) => {
