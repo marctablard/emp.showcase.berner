@@ -47,35 +47,23 @@ const MediaText = ({ blok }: MediaTextProps) => {
   };
 
   return (
-    <div
-      {...storyblokEditable(blok)}
-      className={cn(
-        'flex gap-5 align-center py-8',
-        blok.has_background && 'bg-primary-50',
-        blok.has_background &&
-          blok.image_position === ImagePosition.Right &&
-          ' bg-[url("/images/text-media-left-bg.svg")] bg-no-repeat bg-left-top',
-        blok.has_background &&
-          blok.image_position === ImagePosition.Left &&
-          'bg-right-top bg-[url("/images/text-media-right-bg.svg")] bg-no-repeat ',
-      )}
-    >
-      <div className={cn('w-full grid grid-cols-1 md:grid-cols-2 gap-4 max-w-6xl mx-auto')}>
+    <div {...storyblokEditable(blok)} className={cn('flex gap-5 align-center py-8')}>
+      <div className={cn(' bg-primary-50 w-full grid grid-cols-1 md:grid-cols-2 gap-4 max-w-[90%] mx-auto')}>
         <div
           className={cn(
             'row-start-2 md:row-span-2',
             blok.image_position === ImagePosition.Left && 'md:col-start-1 me-4 md:me-0 ms-4 lg:ms-8',
             blok.image_position === ImagePosition.Right && 'md:col-start-2 ms-4 md:ms-0 me-4 lg:me-8',
-            'content-center rounded-ss-3xl rounded-ee-3xl',
+            'content-center',
           )}
         >
           {blok.image && (
-            <div className="w-full m-auto rounded-[inherit] relative overflow-hidden" ref={videoContainer}>
+            <div className="w-full m-auto relative overflow-hidden" ref={videoContainer}>
               {!video?.autoplay && (
                 <Image
                   src={blok.image.filename}
                   alt={blok.image?.alt || ''}
-                  className="w-full h-auto rounded-[inherit]"
+                  className="w-full h-auto"
                   width={1000}
                   height={1000}
                 />
@@ -87,7 +75,7 @@ const MediaText = ({ blok }: MediaTextProps) => {
               )}
               {video && video?.controls && !video?.autoplay && (
                 <div
-                  className="absolute flex rounded-[50%] shadow-xl w-40 h-40 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 cursor-pointer me-9 mb-14 p-3 text-white bg-primary-500 transition hover:bg-primary-700"
+                  className="absolute flex shadow-xl w-40 h-40 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 cursor-pointer me-9 mb-14 p-3 text-white bg-primary-500 transition hover:bg-primary-700"
                   onClick={handleVideoPlay}
                   ref={videoControls}
                 >
