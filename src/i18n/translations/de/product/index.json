@@ -63,7 +63,12 @@
                 "nominal-power": "Nennleistung",
                 "color": "Farbe",
                 "ampere": "Ampere",
-                "length": "Länge"
+                "length": "Länge",
+                "packagingUnit": "Verpackungseinheit",
+                "diameter": "Durchmesser",
+                "driveType": "Antriebsart",
+                "surfaceTreatment": "Oberflächenbehandlung",
+                "threadType": "Gewindeart"
             },
             "productTemplateAttributes": {
                 "length": "Produktlänge",

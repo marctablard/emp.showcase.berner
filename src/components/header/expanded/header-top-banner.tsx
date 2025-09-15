@@ -8,22 +8,22 @@ export function HeaderTopBanner() {
       <div className="flex justify-between items-center self-stretch w-full">
         <div className="flex grow basis-0 shrink-0 justify-end items-center gap-6 text-nowrap">
           <div className="top-bar-link active">
-            <Link title={t('shop')} href="/shop">
+            <Link title={t('shop')} href="/">
               <span className="link-list-title">{t('shop')}</span>
             </Link>
           </div>
           <div className="top-bar-link">
-            <Link title={t('company')} href="/company">
+            <Link title={t('company')} href="#">
               <span className="link-list-title">{t('company')}</span>
             </Link>
           </div>
           <div className="top-bar-link">
-            <Link title={t('corporateResponsibility')} href="/cr">
+            <Link title={t('corporateResponsibility')} href="#">
               <span className="link-list-title">{t('corporateResponsibility')}</span>
             </Link>
           </div>
           <div className="top-bar-link">
-            <Link title={t('career')} href="/career">
+            <Link title={t('career')} href="#">
               <span className="link-list-title">{t('career')}</span>
             </Link>
           </div>

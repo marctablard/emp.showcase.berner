@@ -12,7 +12,7 @@ export default async function LocaleLayout({ children }: Props) {
     <>
       <Header />
       <main className="flex-grow mt-22 md:mt-36">
-        <div className="bg-white mx-auto max-w-[90%]">{children}</div>
+        <div className="bg-white mx-auto max-w-[90%] py-6">{children}</div>
       </main>
       <FooterWrapper>
         <FooterLinks />
