@@ -75,11 +75,8 @@ export function HeaderCartButton({ initialCart }: HeaderCartButtonProps) {
   return (
     <Tooltip onOpenChange={openChange}>
       <TooltipTrigger aria-label={t('viewCart')} onClick={() => router.push('/cart')}>
-        <div className="relative flex flex-col text-white items-center min-w-12 rounded-sm p-0.5 hover:bg-primary hover:text-white transition-colors focus-visible:outline-2 focus:outline-primary cursor-pointer">
-          <Badge
-            variant="white"
-            className="h-5 min-w-5 rounded-full px-1 tabular-nums tracking-normal absolute top-0 right-0"
-          >
+        <div className="relative flex flex-col text-white items-center min-w-12 p-1 hover:bg-primary hover:text-white transition-colors focus-visible:outline-2 focus:outline-primary cursor-pointer">
+          <Badge variant="white" className="h-5 min-w-5 px-1 tabular-nums tracking-normal absolute top-0 right-0">
             {loading ? (
               <Spinner color="primary" variant="xs" />
             ) : (

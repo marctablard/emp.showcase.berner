@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useCallback } from 'react';
 import { FormProvider } from 'react-hook-form';
 import { useLocale, useTranslations } from 'next-intl';
 import { ArrowRight, CheckCheck, CircleAlert, Clock, MoveRight } from 'lucide-react';
@@ -38,7 +38,6 @@ interface TicketCardProps extends Omit<DashboardCardProps, 'children'> {
 
 export function TicketCard({ className, title, items: customItems, ...props }: TicketCardProps) {
   const t = useTranslations('account.Tickets');
-  const tAccount = useTranslations('account');
   const locale = useLocale();
 
   const { form } = useValidator('TicketSearchValidationService', {
@@ -71,27 +70,30 @@ export function TicketCard({ className, title, items: customItems, ...props }: T
     return 'low';
   };
 
-  const mapTickets = (raw: RawServiceTicket[]): TicketItem[] => {
-    const useGerman = locale.startsWith('de');
-    return raw.map((ticket) => {
-      const status = mapStatus(ticket.Status || 'open');
-      const subject = useGerman
-        ? ticket.SubjectName.de || ticket.Description.de || ticket.SubjectName.en || ticket.Description.en || '—'
-        : ticket.SubjectName.en || ticket.Description.en || ticket.SubjectName.de || ticket.Description.de || '—';
-      const preferredName = ticket.TicketName || ticket.TicketID;
-      return {
-        id: ticket.TicketID,
-        ticketNumber: ticket.TicketID,
-        // Prefer API name.en, then fallbacks outlined above
-        ticketName: preferredName,
-        subject,
-        status,
-        // No date provided by API; use current date as placeholder to keep UI stable
-        date: new Date().toISOString(),
-        priority: derivePriority(status),
-      };
-    });
-  };
+  const mapTickets = useCallback(
+    (raw: RawServiceTicket[]): TicketItem[] => {
+      const useGerman = locale.startsWith('de');
+      return raw.map((ticket) => {
+        const status = mapStatus(ticket.Status || 'open');
+        const subject = useGerman
+          ? ticket.SubjectName.de || ticket.Description.de || ticket.SubjectName.en || ticket.Description.en || '—'
+          : ticket.SubjectName.en || ticket.Description.en || ticket.SubjectName.de || ticket.Description.de || '—';
+        const preferredName = ticket.TicketName || ticket.TicketID;
+        return {
+          id: ticket.TicketID,
+          ticketNumber: ticket.TicketID,
+          // Prefer API name.en, then fallbacks outlined above
+          ticketName: preferredName,
+          subject,
+          status,
+          // No date provided by API; use current date as placeholder to keep UI stable
+          date: new Date().toISOString(),
+          priority: derivePriority(status),
+        };
+      });
+    },
+    [locale],
+  );
 
   React.useEffect(() => {
     if (customItems && customItems.length > 0) return;
