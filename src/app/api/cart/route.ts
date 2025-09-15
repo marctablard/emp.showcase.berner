@@ -26,27 +26,11 @@ export async function GET(request: NextRequest) {
     }
     // Check for cart ID in cookies
     let cart: Cart | null | undefined;
-    if (session.cartId) {
-      // Try to get existing cart
-      try {
-        cart = await cartService.getCartById(session.cartId);
-        if (cart == null) {
-          throw new Error('Cookie Cart is gone');
-        }
-      } catch (_error) {
-        if (!create) {
-          return new Response(null, {
-            status: 204,
-          });
-        }
-      }
-    } else {
-      // no coookie, no cart, that's ok
-      try {
-        cart = await cartService.getCart();
-      } catch (_error) {
-        cart = undefined;
-      }
+
+    try {
+      cart = await cartService.getCart();
+    } catch (_error) {
+      cart = undefined;
     }
 
     // If we don't have a cart and shouldCreate is false, return 204 (intentionally empty)

@@ -1,13 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Gauge, Pin, Search, User, UserCheck } from 'lucide-react';
+import { ScrollText, Search, User, UserCheck } from 'lucide-react';
 import { HeaderIconButton } from '@/components/header/common/header-icon-button';
 import { HeaderIconLink } from '@/components/header/common/header-icon-link';
 import useAuthDialog from '@/hooks/authentication/useAuthDialog';
 import useAuthentication from '@/hooks/authentication/useAuthentication';
-import { useBreakpoint } from '@/hooks/useBreakpoint';
+import { HeaderCartButton } from './cart/header-cart-button';
 
 export function HeaderActions({
   className,
@@ -21,28 +20,6 @@ export function HeaderActions({
   const t = useTranslations('layout.header');
   const { isAuthenticated, loading } = useAuthentication();
   const { openDialog } = useAuthDialog();
-  const [isMounted, setIsMounted] = useState(false);
-  const isMediumScreen = useBreakpoint('md');
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  // SSR-Fallback: Shows a static version on first render
-  if (!isMounted) {
-    return (
-      <div className={`flex items-center gap-5 text-nowrap ${className}`}>
-        <div className="hidden md:block">
-          <HeaderIconLink icon={Search} text={t('shortSearch')} href={'/#'} />
-        </div>
-        <HeaderIconButton icon={User} text={t('signIn')} onClick={() => {}} />
-        <div className="hidden md:flex gap-5">
-          <HeaderIconLink icon={Gauge} text={t('quickOrder')} href="/#" />
-          <HeaderIconLink icon={Pin} text={t('wishlists')} href="/#" />
-        </div>
-      </div>
-    );
-  }
 
   if (loading) {
     return null;
@@ -50,22 +27,19 @@ export function HeaderActions({
 
   return (
     <div className={`flex items-center gap-5 text-nowrap ${className}`}>
-      {onToggleSearch && !hideSearchIcon && isMediumScreen && (
+      {onToggleSearch && !hideSearchIcon && (
         <HeaderIconButton icon={Search} text={t('shortSearch')} onClick={onToggleSearch} />
       )}
 
-      {isAuthenticated ? (
-        <HeaderIconLink icon={UserCheck} text={t('account')} href="/account" />
-      ) : (
-        <HeaderIconButton icon={User} text={t('signIn')} onClick={() => openDialog('login')} />
-      )}
-
-      {isMediumScreen && (
-        <div className="flex gap-5">
-          <HeaderIconLink icon={Gauge} text={t('quickOrder')} href="/#" />
-          <HeaderIconLink icon={Pin} text={t('wishlists')} href="/#" />
-        </div>
-      )}
+      <div className="flex gap-5">
+        <HeaderIconLink icon={ScrollText} text={t('wishlists')} href="/#" />
+        {isAuthenticated ? (
+          <HeaderIconLink icon={UserCheck} text={t('account')} href="/account" />
+        ) : (
+          <HeaderIconButton icon={User} text={t('signIn')} onClick={() => openDialog('login')} />
+        )}
+        <HeaderCartButton />
+      </div>
     </div>
   );
 }

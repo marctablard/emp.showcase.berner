@@ -2,16 +2,15 @@ import { ReactNode } from 'react';
 import { SessionProvider as AuthSessionProvider } from 'next-auth/react';
 import { Locale, NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Open_Sans, Ubuntu } from 'next/font/google';
+import { Archivo, Archivo_Narrow, Open_Sans } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { redirect } from 'next/navigation';
 import { auth } from '@/auth/auth';
 import AuthDialogManager from '@/components/auth/auth-dialog-manager';
-import { CartWrapper } from '@/components/cart/cart-wrapper';
+import { CsrfProvider } from '@/components/csrf/CsrfProvider';
 import { Notification } from '@/components/notification/notification';
 import { Toaster } from '@/components/ui/sonner';
 import { routing } from '@/i18n/routing';
-import { getCurrentCart } from '@/lib/ssr/carts';
 import { getSession, setSessionLanguage } from '@/lib/ssr/session';
 import { getAvailableSites, getSite } from '@/lib/ssr/site';
 import { StoreProvider } from '@/providers/StoreProvider';
@@ -20,10 +19,16 @@ import '../globals.css';
 
 const defaultSiteCode = process.env.NEXT_PUBLIC_DEFAULT_SITE || 'main';
 
-const ubuntu = Ubuntu({
+const archivo = Archivo({
   subsets: ['latin'],
   weight: ['400', '500', '700'],
-  variable: '--font-ubuntu',
+  variable: '--font-archivo',
+});
+
+const archivoNarrow = Archivo_Narrow({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  variable: '--font-archivo-narrow',
 });
 
 const openSans = Open_Sans({
@@ -59,7 +64,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
-  const [authSession, shopSession, currentCart] = await Promise.all([auth(), getSession(), getCurrentCart()]);
+  const [authSession, shopSession] = await Promise.all([auth(), getSession()]);
 
   const siteCode = shopSession?.siteCode || defaultSiteCode;
   const [site, availableSites] = await Promise.all([getSite(siteCode), getAvailableSites()]);
@@ -79,18 +84,20 @@ export default async function LocaleLayout({ children, params }: Props) {
   // Enable static rendering
   setRequestLocale(locale);
   return (
-    <html lang={locale} className={`${ubuntu.variable} ${openSans.variable} ${ubuntu.className} ${openSans.className}`}>
+    <html
+      lang={locale}
+      className={`${archivo.variable} ${archivoNarrow.variable} ${openSans.variable} ${archivo.className} ${archivoNarrow.className} ${openSans.className}`}
+    >
       <body className="flex h-full flex-col font-body has-[.search]:overflow-hidden">
         <AuthSessionProvider session={authSession}>
           <NextIntlClientProvider locale={locale}>
             <StoreProvider shopSession={shopSession} site={site} availableSites={availableSites}>
               <StoryblokProvider>
-                <CartWrapper initialCart={currentCart}>
-                  <AuthDialogManager />
-                  {children}
-                  <Toaster />
-                  <Notification />
-                </CartWrapper>
+                <CsrfProvider />
+                <AuthDialogManager />
+                {children}
+                <Toaster />
+                <Notification />
               </StoryblokProvider>
             </StoreProvider>
           </NextIntlClientProvider>

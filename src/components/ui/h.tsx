@@ -12,7 +12,7 @@ const headingVariants = cva('font-bold text-headlines font-headlines', {
       h4: 'text-3xl/5 lg:text-4xl',
       h5: 'text-2xl/4 lg:text-3xl',
       h6: 'text-xs/3 lg:text-2xl',
-      overline: 'text-xs/3 lg:text-base text-headlines lg:text-primary-500 uppercase tracking-widest',
+      overline: 'text-xs/3 lg:text-base text-headlines lg:text-secondary-500 uppercase tracking-widest',
     },
   },
 });

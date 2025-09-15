@@ -3,7 +3,7 @@ import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 
 const linkVariants = cva(
-  'outline-none focus-visible:rounded-xs focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white',
+  'outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white',
   {
     variants: {
       variant: {
@@ -13,7 +13,7 @@ const linkVariants = cva(
           'inline-flex items-center gap-1 text-body hover:underline hover:text-primary-500 disabled:hover:no-underline disabled:text-neutral-300 disabled:[&_svg]:text-neutral-600',
         text: 'text-primary underline hover:text-primary-700',
         button_primary:
-          'cursor-pointer uppercase inline-flex items-center justify-center gap-3 whitespace-nowrap px-4 py-3 text-base/6 tracking-widest font-bold transition-all disabled:pointer-events-none disabled:bg-neutral-100 disabled:text-neutral-600 [&_svg]:pointer-events-none shrink-0 [&_svg]:shrink-0 bg-primary-500 text-white border border-transparent hover:bg-primary-700 rounded-sm',
+          'cursor-pointer uppercase inline-flex items-center justify-center gap-3 whitespace-nowrap px-4 py-3 text-base/6 tracking-widest font-bold transition-all disabled:pointer-events-none disabled:bg-neutral-100 disabled:text-neutral-600 [&_svg]:pointer-events-none shrink-0 [&_svg]:shrink-0 bg-primary-500 text-white border border-transparent hover:bg-primary-700 ',
         buttonNoUnderline: 'inline-flex items-center gap-1 text-primary font-bold',
       },
       size: {

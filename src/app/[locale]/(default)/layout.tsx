@@ -11,7 +11,9 @@ export default async function LocaleLayout({ children }: Props) {
   return (
     <>
       <Header />
-      <main className="flex-grow mt-17 md:mt-36 lg:mt-52">{children}</main>
+      <main className="flex-grow mt-22 md:mt-36">
+        <div className="bg-white mx-auto max-w-[90%]">{children}</div>
+      </main>
       <FooterWrapper>
         <FooterLinks />
         <Footer />

@@ -14,7 +14,7 @@ export function HeaderCheckout() {
           <div className="flex-grow">
             <HeaderLogo width={140} height={16} className="min-w-[140px] min-h-[16px]" title={t('home')} />
           </div>
-          <HeaderCartButton showSum={true} />
+          <HeaderCartButton />
         </header>
       </div>
     </>

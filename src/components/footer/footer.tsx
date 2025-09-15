@@ -16,7 +16,7 @@ export default function Footer({ reduced = false }: { reduced?: boolean }) {
 
   return (
     <footer className="w-full">
-      <div className="text-sm grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 p-4 lg:p-6">
+      <div className="text-sm text-white grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 p-4 lg:p-6">
         {!reduced && (
           <div>
             <p className="font-bold mb-2">{t('newsletterTitle')}</p>
@@ -53,44 +53,6 @@ export default function Footer({ reduced = false }: { reduced?: boolean }) {
             </p>
           </div>
         )}
-        {!reduced && (
-          <div>
-            <p className="font-bold mb-2 md:mb-6">{t('paymentMethodsTitle')}</p>
-            <div className="flex gap-2 justify-between items-center max-w-[400px]">
-              <Image src="/images/mastercard.svg" alt="Mastercard" width="88" height="20" />
-              <Image src="/images/paypal.svg" alt="Paypal" width="60" height="16" />
-              <Image src="/images/pci-dss-compliant.svg" alt="PCI DSS Compliant" width="50" height="20" />
-              <Image src="/images/gdpr.svg" alt="GDPR" width={19} height={24} />
-            </div>
-          </div>
-        )}
-        <div className="bg-primary-50 rounded-tl-2xl p-2 md:p-4">
-          <div className="bg-[url('/images/map-pinned.svg')] bg-no-repeat bg-right-top">
-            <p className="font-bold">{t('companyName')}</p>
-            <p>{t('street')}</p>
-            <p>{t('city')}</p>
-            <p>{t('country')}</p>
-          </div>
-        </div>
-        <div className="bg-primary-50 rounded-br-2xl p-2 md:p-4">
-          <div className="bg-[url('/images/headset.svg')] bg-no-repeat bg-right-top flex flex-col gap-2">
-            <div>
-              <p className="font-bold">{t('ourServiceHours')}</p>
-              <p>{t('mondayToThursday')}</p>
-              <p>{t('friday')}</p>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              <div>
-                <p className="font-bold">{t('serviceTechnology')}</p>
-                <p>0123 987654-32</p>
-              </div>
-              <div>
-                <p className="font-bold">{t('sales')}</p>
-                <p>0123 987654-31</p>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </footer>
   );
@@ -100,47 +62,77 @@ export function FooterLinks() {
   const t = useTranslations('layout.footerLinks');
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-5 gap-4 lg:gap-6 ml-4 mr-4 lg:ml-6 lg:mr-6 py-4 lg:py-6 border-b border-b-neutral-200">
+    <div className="text-white grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-6 ml-4 mr-4 lg:ml-6 lg:mr-6 py-4 lg:py-6 border-b border-b-neutral-200">
       <div className="flex flex-col gap-2">
-        <p className="text-xl mb-1">{t('products')}</p>
+        <p className="text-xl mb-1">{t('selfServicePortal')}</p>
         <UiLink type="Link" href="#" variant="secondary" size="s">
-          {t('solarPanels')}
+          {t('bestellungen')}
         </UiLink>
         <UiLink type="Link" href="#" variant="secondary" size="s">
-          {t('inverters')}
+          {t('rechnungen')}
         </UiLink>
         <UiLink type="Link" href="#" variant="secondary" size="s">
-          {t('batterySolutions')}
+          {t('merklisten')}
         </UiLink>
         <UiLink type="Link" href="#" variant="secondary" size="s">
-          {t('wiringSolutions')}
+          {t('nachbestellungen')}
         </UiLink>
         <UiLink type="Link" href="#" variant="secondary" size="s">
-          {t('solarAccessories')}
+          {t('dauerauftrag')}
+        </UiLink>
+        <UiLink type="Link" href="#" variant="secondary" size="s">
+          {t('reparaturenRucksendungen')}
         </UiLink>
       </div>
       <div className="flex flex-col gap-2">
         <p className="text-xl mb-1">{t('services')}</p>
         <UiLink type="Link" href="#" variant="secondary" size="s">
-          {t('solarSolutions')}
+          {t('beraRegalsystem')}
         </UiLink>
         <UiLink type="Link" href="#" variant="secondary" size="s">
-          {t('installations')}
+          {t('beraSmart')}
         </UiLink>
         <UiLink type="Link" href="#" variant="secondary" size="s">
-          {t('renewableEnergy')}
+          {t('chemicalSafetyManagement')}
         </UiLink>
         <UiLink type="Link" href="#" variant="secondary" size="s">
-          {t('techServices')}
+          {t('eProcurement')}
+        </UiLink>
+        <UiLink type="Link" href="#" variant="secondary" size="s">
+          {t('produktfinder')}
         </UiLink>
       </div>
       <div className="flex flex-col gap-2">
-        <p className="text-xl mb-1">{t('solutions')}</p>
+        <p className="text-xl mb-1">{t('sortiment')}</p>
         <UiLink type="Link" href="#" variant="secondary" size="s">
-          {t('installationPlanning')}
+          {t('produktneuheiten')}
         </UiLink>
         <UiLink type="Link" href="#" variant="secondary" size="s">
-          {t('regularMaintenance')}
+          {t('anwendungsgebiete')}
+        </UiLink>
+        <UiLink type="Link" href="#" variant="secondary" size="s">
+          {t('productCompliance')}
+        </UiLink>
+        <UiLink type="Link" href="#" variant="secondary" size="s">
+          {t('katalogeBroschueren')}
+        </UiLink>
+        <UiLink type="Link" href="#" variant="secondary" size="s">
+          {t('aktionsuebersicht')}
+        </UiLink>
+      </div>
+      <div className="flex flex-col gap-2">
+        <p className="text-xl mb-1">{t('werWirSind')}</p>
+        <UiLink type="Link" href="#" variant="secondary" size="s">
+          {t('wasWirAnbieten')}
+        </UiLink>
+        <UiLink type="Link" href="#" variant="secondary" size="s">
+          {t('wasUnsAntreibt')}
+        </UiLink>
+        <UiLink type="Link" href="#" variant="secondary" size="s">
+          {t('corporateResponsibility')}
+        </UiLink>
+        <UiLink type="Link" href="#" variant="secondary" size="s">
+          {t('karriere')}
         </UiLink>
       </div>
       <div className="flex flex-col gap-2">
@@ -168,15 +160,19 @@ export function FooterLinks() {
 export function FooterWrapper({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div className="flex-grow">
-      <div className="max-w-6xl mx-auto grid gap-x-4 md:gap-x-6">
-        <div
-          data-slot="footer"
-          className={cn(
-            'md:ml-4 md:mr-4 lg:ml-9 lg:mr-9 shadow-footer rounded-tl-2xl rounded-tr-2xl  bg-[url("/images/footer-bg.svg")] bg-no-repeat bg-right-bottom',
-            className,
-          )}
-          {...props}
-        >
+      <div className="grid gap-x-4 md:gap-x-6">
+        <div data-slot="footer" className={cn('bg-black', className)} {...props}>
+          <div className="bg-primary px-4 py-2 flex">
+            <Image
+              src="/images/logo-footer.png"
+              alt="Berner"
+              className="min-w-12 h-auto pt-1"
+              width={80}
+              height={20}
+              style={{ objectFit: 'contain' }}
+            />
+            <span className="font-bold text-md ml-4 mt-[5px] vertical-align-middle">PUSHING THE LIMITS.</span>
+          </div>
           {props.children}
         </div>
       </div>
@@ -189,12 +185,9 @@ export function LegalFooter() {
 
   return (
     <div className="flex-grow">
-      <div className="max-w-6xl mx-auto md:mb-4">
-        <div
-          data-slot="legal-footer"
-          className="px-4 pb-16 pt-2 md:mx-2 md:px-7 md:py-0 md:h-8 bg-primary-500 md:rounded-full"
-        >
-          <div className="flex flex-col md:flex-row gap-2 lg:gap-6 flex-wrap text-sm/8 text-white">
+      <div className="">
+        <div data-slot="legal-footer" className="px-4 py-3 h-16 bg-white">
+          <div className="flex flex-col md:flex-row gap-2 lg:gap-6 flex-wrap text-sm text-black">
             <p className="flex-grow text-center md:text-left">{t('copyright')}</p>
             <div className="flex flex-grow gap-6 justify-between md:justify-end">
               <Link

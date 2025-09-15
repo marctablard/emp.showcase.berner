@@ -16,7 +16,7 @@ const cardVariants = cva('flex flex-col gap-6 border py-6', {
       default: 'shadow-sm',
     },
     rounded: {
-      xl: 'rounded-xl',
+      xl: 'rounded-none',
       none: 'rounded-none',
     },
   },
