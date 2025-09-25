@@ -2,7 +2,7 @@ import { ReactNode } from 'react';
 import { SessionProvider as AuthSessionProvider } from 'next-auth/react';
 import { Locale, NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Open_Sans, Ubuntu } from 'next/font/google';
+import { Archivo, Archivo_Narrow, Open_Sans } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { redirect } from 'next/navigation';
 import { auth } from '@/auth/auth';
@@ -19,10 +19,16 @@ import '../globals.css';
 
 const defaultSiteCode = process.env.NEXT_PUBLIC_DEFAULT_SITE || 'main';
 
-const ubuntu = Ubuntu({
+const archivo = Archivo({
   subsets: ['latin'],
   weight: ['400', '500', '700'],
-  variable: '--font-ubuntu',
+  variable: '--font-archivo',
+});
+
+const archivoNarrow = Archivo_Narrow({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  variable: '--font-archivo-narrow',
 });
 
 const openSans = Open_Sans({
@@ -78,7 +84,10 @@ export default async function LocaleLayout({ children, params }: Props) {
   // Enable static rendering
   setRequestLocale(locale);
   return (
-    <html lang={locale} className={`${ubuntu.variable} ${openSans.variable} ${ubuntu.className} ${openSans.className}`}>
+    <html
+      lang={locale}
+      className={`${archivo.variable} ${archivoNarrow.variable} ${openSans.variable} ${archivo.className} ${archivoNarrow.className} ${openSans.className}`}
+    >
       <body className="flex h-full flex-col font-body has-[.search]:overflow-hidden">
         <AuthSessionProvider session={authSession}>
           <NextIntlClientProvider locale={locale}>

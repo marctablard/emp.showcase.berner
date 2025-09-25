@@ -69,7 +69,11 @@ export default async function CMSPageComponent({ slug, locale, site, emptyOnNoRe
 
   return (
     <>
-      <div className={data.story.content.no_margin ? '' : 'flex-grow mt-17 md:mt-36 lg:mt-52'}>
+      <div
+        className={
+          data.story.content.no_margin ? '' : 'flex-grow mt-17 md:mt-36 lg:mt-52 bg-white max-w-6xl mx-auto px-4'
+        }
+      >
         {breadcrumb.length > 0 && (
           <UiBreadcrumb items={breadcrumb} className="max-w-6xl mx-auto px-4 lg:px-9 md:gap-x-6" />
         )}

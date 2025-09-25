@@ -23,7 +23,7 @@ interface RecommendationsProps {
 const Recommendations = ({ blok }: RecommendationsProps) => {
   const hasProductId = !!blok.productId;
   // get product ids as string because of storyblok and transform it to array
-  const transformProducts = blok.products?.split(', ');
+  const transformProducts = blok.products?.split(',');
   const hasProducts = Array.isArray(transformProducts) && transformProducts.length > 0;
 
   // Fetch recommendations or products

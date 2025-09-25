@@ -1,10 +1,10 @@
 {
   "defaultProductName": "Produkt",
   "defaultProductDescription": "{productName} - Hochwertiges Produkt aus unserem Katalog",
-  "productTitle": "{productName} | Emporix Showcase",
-  "productNotFoundTitle": "Produkt nicht gefunden | Emporix Showcase",
+  "productTitle": "{productName} | Berner Showcase",
+  "productNotFoundTitle": "Produkt nicht gefunden | Berner Showcase",
   "productNotFoundDescription": "Das angeforderte Produkt konnte nicht gefunden werden. Bitte schauen Sie in unserem Katalog nach anderen Produkten.",
-  "brandName": "Emporix",
+  "brandName": "Berner",
   "currency": "EUR",
-  "storeName": "Emporix Showcase Store"
+  "storeName": "Berner Showcase Store"
 }

@@ -13,10 +13,15 @@ export function HeaderMiddleBar(props: SearchInputProps) {
 
   return (
     <div
-      className={`flex self-stretch w-full pt-6 items-center justify-between has-[.search]:[&_.hide-on-focus]:opacity-0 has-[.search]:[&_.hide-on-focus]:w-0`}
+      className={`relative flex self-stretch w-full pt-4 items-center justify-between has-[.search]:[&_.hide-on-focus]:opacity-0 has-[.search]:[&_.hide-on-focus]:w-0`}
     >
       <div className="w-[223px] transition-all duration-100 hide-on-focus">
-        <HeaderLogo width={148} height={24} className="min-w-[148px] min-h-[24px]" title={t('home')} />
+        <HeaderLogo
+          width={226}
+          height={56}
+          className="absolute top-[10px] left-[26px] min-w-[226px] min-h-[56px]"
+          title={t('home')}
+        />
       </div>
       <HeaderSearch small={!isExtraLargeScreen} show={isLargeScreen} searchInput={props} />
       <HeaderActions className="hide-on-focus" onToggleSearch={props.toggleSearch} hideSearchIcon={isLargeScreen} />

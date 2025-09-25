@@ -1,11 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { CirclePause, CirclePlay } from 'lucide-react';
-import { useBreakpoint } from '@/hooks/useBreakpoint';
-import { cn } from '@/lib/utils';
-import Button, { ButtonData } from './button';
-import Video, { VideoData } from './video';
+import Image from 'next/image';
+import { ArrowRightCircle } from 'lucide-react';
+import { H1 } from '../ui/h';
+import { ButtonData } from './button';
+import { VideoData } from './video';
 
 export interface TextEditorData {
   content: [
@@ -32,96 +31,83 @@ interface HeroProps {
   video?: VideoData[];
 }
 
-const Hero = ({ headline, text, main_button, image, video }: HeroProps) => {
-  const button = main_button?.[0];
-  const videoData = video?.[0];
-  const content = text?.content?.[0]?.content?.[0].text;
-  const isDesktopScreen = useBreakpoint('md');
-  const videoPlayer = useRef<HTMLDivElement>(null);
-  const [isPlaying, setIsPlaying] = useState(videoData?.autoplay);
-
-  useEffect(() => {
-    videoPlayer?.current?.querySelector('video')?.addEventListener('ended', () => {
-      setIsPlaying(false);
-    });
-  });
-
-  const handleVideoPlay = () => {
-    if (isPlaying) {
-      videoPlayer?.current?.querySelector('video')?.pause();
-      setIsPlaying(false);
-    } else {
-      videoPlayer?.current?.querySelector('video')?.play();
-      setIsPlaying(true);
-    }
-  };
+export function Hero({ headline, main_button, image }: HeroProps) {
+  // Split headline by line breaks to handle formatting
+  const headlineParts = headline.split('\n').filter((part) => part.trim() !== '');
 
   return (
-    <div
-      className={cn(
-        'relative mb-10 sm:mb-20 lg:md:mb-10',
-        'xl:bg-[url("/images/hero-pattern.svg")] bg-no-repeat bg-left-top',
-        'max-w-[2500px] mx-auto',
-      )}
-    >
-      <div className="w-full flex justify-end">
-        <div className="mb-44 sm:mb-32 md:mb-0 h-100 md:h-145 lg:h-185 w-full md:w-auto">
-          {image && (
-            <svg className="h-full w-full md:w-auto" viewBox={isDesktopScreen ? '0 0 1573 735' : '0 500 1573 735'}>
-              <defs>
-                <clipPath id="shape">
-                  <path
-                    className="hidden md:block"
-                    d="M575.995 711.064L0.5 0H1572.5V525.401C1572.5 556.733 1549.82 583.458 1518.9 588.55L636.144 733.95C613.438 737.69 590.472 728.952 575.995 711.064Z"
-                    fill="#0F77D9"
-                  />
-                  <path className="w-full md:hidden" d="M0 0H360V220L0 260V0Z" fill="#0F77D9" transform="scale(5)" />
-                </clipPath>
-              </defs>
+    <>
+      <div className="relative mb-70 md:mb-20 mt-[-44] md:mt-0 h-[300px] max-h-[400px] md:h-[500px] md:max-h-[600px]">
+        <Image
+          className="absolute top-0 left-0 z-1 hidden md:block h-full w-[420px]"
+          src="/images/stage-component-left-bc-geometric-black.png"
+          alt="Geometric left background black"
+          width={420}
+          height={600}
+        />
+        <Image className="object-cover h-full" src={image.filename} alt={image.alt || 'Hero image'} fill />
+        <Image
+          src="/images/stage-component-geometric-left-orange-blue-homepage.png"
+          className="absolute hidden md:block left-[-20px] lg:left-0  bottom-[20px] lg:bottom-[-120px] w-[90px] lg:w-[120px] h-[140px] lg:h-[160px] z-2"
+          alt="Geometric left blue"
+          width={130}
+          height={231}
+        />
+        <Image
+          src="/images/stage-component-geometric-mobile-left-black.png"
+          className="absolute z-2 block md:hidden bottom-[-20px] left-0"
+          alt="Geometric left blue"
+          width={60}
+          height={80}
+        />
 
-              {image && !videoData?.autoplay && (
-                <image clipPath="url(#shape)" xlinkHref={image.filename} className="md:translate-x-0 md:w-full"></image>
-              )}
-              {video && (
-                <foreignObject clipPath="url(#shape)" className="md:translate-x-0 w-full h-[200%] md:h-full">
-                  <div className="w-full h-full" ref={videoPlayer}>
-                    <Video {...video[0]} controls={false} />
-                  </div>
-                </foreignObject>
-              )}
-            </svg>
-          )}
-        </div>
-      </div>
-      <div className="w-full max-w-6xl mx-auto">
-        <div className="ms-auto absolute bottom-0 sm:-bottom-10 md:-bottom-10 lg:bottom-20 px-4 lg:px-9">
-          {video && !isDesktopScreen && (
-            <div
-              className="flex rounded-3xl shadow-xl w-12 h-12 bg-white cursor-pointer ms-auto mb-4 p-3 text-primary-500 transition hover:text-primary-700"
-              onClick={handleVideoPlay}
-            >
-              {isPlaying ? <CirclePause /> : <CirclePlay />}
-            </div>
-          )}
-          <div className="flex flex-col gap-4 bg-white/85 md:w-1/2 xl:w-4/7 rounded-ss-2xl md:rounded-ss-4xl rounded-ee-2xl md:rounded-ee-4xl shadow-lg p-4 md:p-6 backdrop-blur-xs">
-            <h1 className="text-5xl lg:text-8xl font-bold text-headlines font-headlines">{headline}</h1>
-            <div className="w-20 h-2 bg-primary-500 rounded-xl"></div>
-            <p className=" text-base lg:text-xl text-neutral-800">{content}</p>
-
-            {button && <Button {...button} />}
+        <Image
+          className="absolute top-0 right-0 z-2 hidden md:block h-[240px] w-[240px]"
+          src="/images/stage-component-geometric-right-text-image-orange.png"
+          alt="Geometric right background black"
+          width={240}
+          height={240}
+        />
+        <div className="relative px-20 py-10 md:px-20 md:py-60 bottom-[-300] md:bottom-0 bg-black md:bg-transparent">
+          <div className="relative z-1 top-0 left-0  w-[90%] h-full pt-[45px] pl-0 pb-0 pr-[75px] bg-transparent">
+            <H1 className="text-4xl md:text-5xl text-white mb-4">
+              {headlineParts.map((part, index) => {
+                // Check if this part contains an accent word (wrapped in special characters)
+                const accentMatch = part.match(/\*([^*]+)\*/);
+                if (accentMatch) {
+                  const [fullMatch, accentText] = accentMatch;
+                  const parts = part.split(fullMatch);
+                  return (
+                    <span key={index}>
+                      {index > 0 && <br />}
+                      {parts[0]}
+                      <span className="text-orange-500">{accentText}</span>
+                      <br />
+                      {parts[1]}
+                    </span>
+                  );
+                }
+                return (
+                  <span key={index}>
+                    {index > 0 && <br />}
+                    {part}
+                  </span>
+                );
+              })}
+            </H1>
+            {main_button && (
+              <a href={main_button[0].link} title={main_button[0].title} className="white-btn-black-background">
+                <div className="container-arrow-right">
+                  <ArrowRightCircle className="bicon bicon-arrow-right-circle mr-4" />
+                </div>
+                <span className="btn-text">{main_button[0].title}</span>
+              </a>
+            )}
           </div>
         </div>
-        {video && isDesktopScreen && (
-          <div
-            className="absolute flex rounded-3xl shadow-xl w-12 h-12 bg-white right-0 bottom-0 cursor-pointer me-9 mb-14 p-3 text-primary-500 transition hover:text-primary-700"
-            onClick={handleVideoPlay}
-          >
-            {isPlaying ? <CirclePause /> : <CirclePlay />}
-          </div>
-        )}
       </div>
-    </div>
+    </>
   );
-};
+}
 
 export default Hero;

@@ -71,7 +71,7 @@ export default function ProductAddToCart({
         <Button
           variant="secondary"
           size="icon"
-          className="p-3 h-13 border-neutral-300 rounded-none rounded-ss-sm rounded-es-sm disabled:border-neutral-300 transition duration-200 ease-in-out"
+          className="p-3 h-13 border-neutral-300 disabled:border-neutral-300 transition duration-200 ease-in-out"
           onClick={decrementQuantity}
           aria-label={t('decrement')}
           disabled={quantity <= 1}
@@ -84,14 +84,14 @@ export default function ProductAddToCart({
           min="1"
           max="999"
           aria-label={t('quantity')}
-          className="text-center min-w-[14] w-full h-13 border-y border-neutral-300 rounded-none md:[appearance:textfield] md:[&::-webkit-outer-spin-button]:appearance-none md:[&::-webkit-inner-spin-button]:appearance-none"
+          className="text-center min-w-[14] w-full h-13 border-y border-neutral-300 md:[appearance:textfield] md:[&::-webkit-outer-spin-button]:appearance-none md:[&::-webkit-inner-spin-button]:appearance-none"
           value={quantity}
           onChange={handleQuantityChange}
         />
         <Button
           variant="secondary"
           size="icon"
-          className="p-3 h-13 border-neutral-300 rounded-none rounded-ee-sm rounded-se-sm disabled:border-neutral-300 transition duration-200 ease-in-out"
+          className="p-3 h-13 border-neutral-300 disabled:border-neutral-300 transition duration-200 ease-in-out"
           aria-label={t('increment')}
           onClick={incrementQuantity}
         >

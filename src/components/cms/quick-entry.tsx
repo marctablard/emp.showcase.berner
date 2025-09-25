@@ -29,11 +29,8 @@ interface QuickEntryProps {
 const QuickEntryElement = ({ title, link, link_name, icon }: QuickEntryElementProps) => {
   const Icon = icon && IconVariant[icon as keyof typeof IconVariant];
   return (
-    <Link
-      href={link}
-      className="flex gap-6 align-center group w-full xl:max-w-[400px] bg-white shadow-lg first:rounded-ss-xl last:rounded-ee-xl md:first:rounded-ss-3xl md:last:rounded-ee-3xl"
-    >
-      <div className="bg-primary-500 transition group-hover:bg-primary-700 text-white p-4 lg:p-5 rounded-ss-[inherit]">
+    <Link href={link} className="flex gap-6 align-center group w-full xl:max-w-[400px] bg-white shadow-lg">
+      <div className="bg-secondary-500 transition group-hover:bg-secondary-700 text-white p-4 lg:p-5 rounded-ss-[inherit]">
         {Icon && <Icon className="w-8 h-8 lg:w-10 lg:h-10" />}
       </div>
       <div className="flex flex-col justify-center bg-white ">
@@ -49,7 +46,7 @@ const QuickEntryElement = ({ title, link, link_name, icon }: QuickEntryElementPr
 
 const QuickEntry = ({ elements }: QuickEntryProps) => {
   return (
-    <div className="mb-10 w-full bg-primary-50">
+    <div className="mb-10 w-full bg-black">
       <div className="grid grid-cols-[1fr] md:grid-cols-[1fr_1fr] xl:grid-cols-[1fr_1fr_1fr_1fr] xl:max-w-[1672px] mx-auto justify-items-center gap-3 md:gap-4 lg:gap-6 px-4 py-4 lg:py-6 lg:px-9">
         {elements &&
           elements.map((element, index) => {

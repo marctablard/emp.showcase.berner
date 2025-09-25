@@ -7,7 +7,7 @@
     {
       "id": "hero-section",
       "type": "hero",
-      "headline": "Willkommen in unserem Online-Shop",
+      "headline": "*Lampen* Angebote",
       "text": {
         "content": [
           {
@@ -23,15 +23,15 @@
       },
       "main_button": [
         {
-          "title": "PRODUKTE ENTDECKEN",
+          "title": "Jetzt sichern",
           "link": "/products",
           "variant": "primary",
           "size": "lg"
         }
       ],
       "image": {
-        "filename": "/images/cms/home/hero.jpg",
-        "alt": "Online-Shop Startseite"
+        "filename": "/images/cms/home/Medium-A5-RGB-web-Mechanic-inspecting-a-truck-for-general-service.jpg",
+        "alt": "Mechaniker prüft ein Lastwagen"
       }
     },
     {

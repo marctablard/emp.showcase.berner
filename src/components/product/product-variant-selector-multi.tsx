@@ -16,7 +16,7 @@ export interface ProductVariantSelectorMultiProps {
 }
 
 export default function ProductVariantSelectorMulti({ product, className }: ProductVariantSelectorMultiProps) {
-  const [selectedAttributes, setSelectedAttributes] = useState<Record<string, string>>({});
+  const [selectedAttributes, setSelectedAttributes] = useState<Record<string, any>>({});
   const [variants, setVariants] = useState<Product[]>([]);
   const [_isPending, startTransition] = useTransition();
 
@@ -65,7 +65,7 @@ export default function ProductVariantSelectorMulti({ product, className }: Prod
   useEffect(() => {
     if (!product.variantAttributes) return;
 
-    const currentSelectedAttributes: Record<string, string> = {};
+    const currentSelectedAttributes: Record<string, any> = {};
 
     product.variantAttributes.forEach((variantAttribute) => {
       const selectedValue = variantAttribute.values?.find((value) => value.selected === true);
@@ -86,14 +86,49 @@ export default function ProductVariantSelectorMulti({ product, className }: Prod
     if (Object.keys(selectedAttributes).length === 0 || variants.length === 0) {
       return;
     }
-
+    console.log('Selected attributes:', selectedAttributes);
     const matchingVariant = findMatchingVariant(variants, selectedAttributes);
     if (matchingVariant) {
+      console.log('Matching variant:', matchingVariant);
       startTransition(() => {
         router.push(`/product/${matchingVariant.id}`);
       });
     }
   }, [selectedAttributes, variants, router, findMatchingVariant]);
+
+  // Count how many variants match a specific attribute value
+  const countMatchingVariants = useCallback(
+    (attributeKey: string, attributeValue: string): number => {
+      if (variants.length === 0) return 0;
+
+      // Create a test selection with the current selection plus the test value
+      const testSelection = {
+        ...selectedAttributes,
+        [attributeKey]: attributeValue,
+      };
+
+      // Count variants that match this combination
+      return variants.filter((variant) => {
+        const variantSelectedAttributes: Record<string, string> = {};
+
+        variant.variantAttributes?.forEach((variantAttribute) => {
+          const selectedValue = variantAttribute.values?.find((value) => value.selected === true);
+          if (selectedValue) {
+            variantSelectedAttributes[variantAttribute.key] = selectedValue.key;
+          }
+        });
+
+        // Check if this variant could match the test selection
+        // A variant matches if all its selected attributes are either:
+        // 1. The same as in testSelection, or
+        // 2. Not present in testSelection (meaning we haven't selected that attribute yet)
+        return Object.entries(variantSelectedAttributes).every(([key, variantValue]) => {
+          return !testSelection[key] || testSelection[key] === variantValue;
+        });
+      }).length;
+    },
+    [variants, selectedAttributes],
+  );
 
   // Handle attribute selection via dropdowns
   const handleAttributeChange = (attribute: string, value: string) => {
@@ -152,11 +187,14 @@ export default function ProductVariantSelectorMulti({ product, className }: Prod
                     <SelectValue placeholder={t(`variantSelectPlaceholder`, { defaultValue: 'Select variant' })} />
                   </SelectTrigger>
                   <SelectContent>
-                    {variantAttribute.values?.map((attributeValue) => (
-                      <SelectItem key={attributeValue.key} value={attributeValue.key}>
-                        {l10n(attributeValue.name || attributeValue.key)}
-                      </SelectItem>
-                    ))}
+                    {variantAttribute.values?.map((attributeValue) => {
+                      const matchingCount = countMatchingVariants(variantAttribute.key, attributeValue.key);
+                      return (
+                        <SelectItem key={attributeValue.key} value={attributeValue.key} disabled={matchingCount === 0}>
+                          {l10n(attributeValue.name || attributeValue.key.toString())}
+                        </SelectItem>
+                      );
+                    })}
                   </SelectContent>
                 </Select>
               )}
